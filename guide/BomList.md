@@ -16,7 +16,7 @@
 | キースイッチ部品 | Choc用ホットスワップソケット| Choc v1/v2対応 | Kailh | CPG135001S30 | [talpkeyboard](https://shop.talpkeyboard.com/products/choc-kailh-pcbsocket-10)　 | [Kailh公式ページ](https://www.kailhswitch.com/mechanical-keyboard-switches/box-switches/choc-type-hot-swap-socket.html)  |
 | スイッチ | スライドスイッチ (SPDT) | SMD |  | MK-12C02-G020 | [lcsc](https://www.lcsc.com/product-detail/C963206.html)  | [Booth](https://shininet.booth.pm/items/7127414)でも取扱中 |
 | スイッチ | 5方向スイッチ | SMD |  | K1-1504SA-06 | [lcsc](https://www.lcsc.com/product-detail/C136712.html)  | [Booth](https://shininet.booth.pm/items/8134571)でも取扱中|
-| スイッチ | タクトスイッチ | 2x4x3.5mm, SPST, SMD | YIZHI | YZA-021 | [lcsc](https://www.lcsc.com/product-detail/C49108617.html?s_z=n_YZA-021)  | |
+| スイッチ | タクトスイッチ | 2x4x3.5mm, SPST, SMD | YIZHI | YZA-021 | [lcsc](https://www.lcsc.com/product-detail/C49108617.html?s_z=n_YZA-021)  | [Booth](https://shininet.booth.pm/items/9339246)でも取扱中|
 
 ## 2. 外装・機構部品
 
