@@ -6,13 +6,13 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 
 ## 1. Web UI から変更できる設定（ビルド不要・推奨）
 
-### 1-1. IQS9151 Trackpad Studio（トラックパッド全 41 項目）
+### 1-1. IQS9151 Trackpad Studio（トラックパッド全 44 項目）
 
 トラックパッドに関するすべての調整は、専用 Web UI（`https://shininet.github.io/zmk-driver-iqs9151/`、または DYA Studio の `Subsystems` タブからリンク起動）で行います。
 
 - **左右連動 / 個別設定**: 上部の切替ボタンから **「左右連動 (Both)」**（左右へ同時反映）、**「右手 / Central」**、**「左手 / Peripheral 1」** を選択できます。
 - **保存フロー**: スライダーやトグルを動かすと即座に **RAM（一時反映）** されて実機で試せます。確定したら **`Flash へ保存 (Save)`**、取り消す場合は **`変更を破棄 (Discard)`**、初期値へ戻す場合は **`初期化 (Reset)`** を押します。
-- ※ DYA Studio の `Settings` → `Advanced Settings` → `shininet__iqs9151` からも同じ 41 項目を直接編集可能です。
+- ※ DYA Studio の `Settings` → `Advanced Settings` → `shininet__iqs9151` からも同じ 44 項目を直接編集可能です。
 
 #### A. ポインター・スクロール・回転（`ptr_*` — 7 項目）
 
@@ -45,7 +45,7 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 | 詳細 | `in_scroll_min_samples` | `1..12` | `1` | スクロール慣性開始に必要な直近フレーム数 |
 | 詳細 | `in_scroll_min_speed` | `1..500` | `4` | スクロール慣性開始に必要な最小平均速度 |
 
-#### C. 1本指ジェスチャー（`1f_*` — 5 項目）
+#### C. 1本指ジェスチャー（`1f_*` — 8 項目）
 
 | 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
 | --- | --- | --- | --- |
@@ -54,6 +54,9 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 | `1f_tap_max_ms` | `1..1000` (ms) | `250` | 1本指タップ判定の最大時間 |
 | `1f_tap_move` | `1..1000` | `50` | 1本指タップ中の許容ブレ量 |
 | `1f_tap_drag_gap_ms` | `1..1000` (ms) | `160` | 1本指 TapDrag の 2 回目タッチ受付猶予 |
+| `1f_drag_lock_enable` | ON / OFF | `OFF` | 1本指 TapDrag ロック（長押しでドラッグ保持、1〜3Fタップで解除） |
+| `1f_drag_lock_ms` | `100..3000` (ms) | `500` | ドラッグロックが発動する 2 回目タッチ継続時間（移動中も可） |
+| `1f_drag_lock_timeout_ms` | `0..30000` (ms) | `0` | ロック中の無操作自動解除タイムアウト（**`0` で無効**） |
 
 #### D. 2本指ジェスチャー（`2f_*` — 11 項目）
 
@@ -104,7 +107,7 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 | Kconfig名 | 既定値 | 入力値 | 概要 |
 | --- | --- | --- | --- |
 | `CONFIG_INPUT_IQS9151` | `y` | `y / n` | IQS9151 ドライバ有効化 |
-| `CONFIG_INPUT_IQS9151_CUSTOM_SETTINGS` | `y`（LaLaPadGen2） | `y / n` | `shininet__iqs9151`（41 項目）の Web 設定公開と NVS 永続化 |
+| `CONFIG_INPUT_IQS9151_CUSTOM_SETTINGS` | `y`（LaLaPadGen2） | `y / n` | `shininet__iqs9151`（44 項目）の Web 設定公開と NVS 永続化 |
 | `CONFIG_INPUT_IQS9151_LOG_LEVEL` | `INPUT_LOG_LEVEL` / `0` | `0..4` | ドライバログレベル |
 | `CONFIG_INPUT_IQS9151_INIT_PRIORITY` | `80` | `整数` | ドライバ初期化優先度 |
 
