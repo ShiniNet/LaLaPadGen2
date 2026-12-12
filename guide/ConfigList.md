@@ -10,7 +10,7 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 
 トラックパッドに関するすべての調整は、専用 Web UI（`https://shininet.github.io/zmk-driver-iqs9151/`、または DYA Studio の `Subsystems` タブからリンク起動）で行います。
 
-- **左右連動 / 個別設定**: 上部の切替ボタンから **「左右連動 (Both)」**（左右へ同時反映）、**「右手 / Central」**、**「左手 / Peripheral 1」** を選択できます。
+- **左右連動 / 個別設定**: 上部の切替ボタンから **「全ノード連動 (All)」**（左右へ同時反映）、**「Central」**（右手側）、**「Peripheral 1」**（左手側）を選択できます。
 - **保存フロー**: スライダーやトグルを動かすと即座に **RAM（一時反映）** されて実機で試せます。確定したら **`Flash へ保存 (Save)`**、取り消す場合は **`変更を破棄 (Discard)`**、初期値へ戻す場合は **`初期化 (Reset)`** を押します。
 - ※ DYA Studio の `Settings` → `Advanced Settings` → `shininet__iqs9151` からも同じ 52 項目を直接編集可能です。
 
@@ -105,6 +105,7 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 ## 2. ファームウェアの Kconfig で設定する項目（基板固定・ビルド時設定）
 
 基板特性・IC 初期化パラメータおよびファクトリーリセット時の初期値を変更したい場合は、以下の `.conf` を編集してビルドします。
+（※ 上記 1-1 の 52 項目すべてにも対応する `CONFIG_INPUT_IQS9151_*` が存在し、`.conf` で指定すると Web UI 側のデフォルト値／Reset 復帰値になります。全 Kconfig 一覧は [`zmk-driver-iqs9151` の Kconfig Reference](https://github.com/ShiniNet/zmk-driver-iqs9151/blob/main/documents/iqs9151_kconfig_reference.md) を参照してください。）
 
 - `zmk-config-LalaPadGen2/config/lalapadgen2.conf`（左右共通）
 - `zmk-config-LalaPadGen2/boards/shields/lalapadgen2/lalapadgen2_right.conf`（右手＝Central）
