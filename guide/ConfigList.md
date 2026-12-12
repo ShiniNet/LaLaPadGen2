@@ -1,93 +1,124 @@
-# LalaPadGen2で設定可能なコンフィグ一覧
-## トラックパッド（IQS9151）
+# LaLaPadGen2 で設定可能なコンフィグ一覧
 
-- 左右トラックパッド設定は以下にあります。
-  - `zmk-config-LalaPadGen2/config/lalapadgen2.conf`
-  - `zmk-config-LalaPadGen2/config/boards/shields/lalapadgen2/lalapadgen2_left.conf`
-  - `zmk-config-LalaPadGen2/config/boards/shields/lalapadgen2/lalapadgen2_right.conf`
-- 設定反映ルールは以下です。
-  - `lalapadgen2.conf` の設定は左右両方へ反映されます。
-  - `lalapadgen2_left.conf` は左側のみに反映されます。
-  - `lalapadgen2_right.conf` は右側のみに反映されます。
-- 本ページは `ShiniNet/zmk-driver-iqs9151/documents/iqs9151_kconfig_reference.md` を基準に、現在の Kconfig 既定値を反映しています。
-- `入力値` 列は、bool は `y / n`、数値は `min..max` の形式で記載しています。
-- `整数` は Kconfig に明示的な range 制約がない項目です。`Rotation` は choice のため、4項目のうち 1 つだけを `y` にします。
+LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）および **IQS9151 Trackpad Studio**（トラックパッド専用 Web UI）に対応しており、日常的な設定変更は**ファームウェアを再ビルドすることなく Web ブラウザ（USB / BLE）から完結**できます。
 
+---
 
-### 1. Driver Core
+## 1. Web UI から変更できる設定（ビルド不要・推奨）
 
-| Kconfig名 | Kconfig既定値 | 入力値 | 概要 |
+### 1-1. IQS9151 Trackpad Studio（トラックパッド全 41 項目）
+
+トラックパッドに関するすべての調整は、専用 Web UI（`https://shininet.github.io/zmk-driver-iqs9151/`、または DYA Studio の `Subsystems` タブからリンク起動）で行います。
+
+- **左右連動 / 個別設定**: 上部の切替ボタンから **「左右連動 (Both)」**（左右へ同時反映）、**「右手 / Central」**、**「左手 / Peripheral 1」** を選択できます。
+- **保存フロー**: スライダーやトグルを動かすと即座に **RAM（一時反映）** されて実機で試せます。確定したら **`Flash へ保存 (Save)`**、取り消す場合は **`変更を破棄 (Discard)`**、初期値へ戻す場合は **`初期化 (Reset)`** を押します。
+- ※ DYA Studio の `Settings` → `Advanced Settings` → `shininet__iqs9151` からも同じ 41 項目を直接編集可能です。
+
+#### A. ポインター・スクロール・回転（`ptr_*` — 7 項目）
+
+| 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
 | --- | --- | --- | --- |
-| `CONFIG_INPUT_IQS9151` | `y` | `y / n` | IQS9151ドライバ有効化 |
-| `CONFIG_INPUT_IQS9151_LOG_LEVEL` | `INPUT_LOG_LEVEL`（LOG有効時）/ `0` | `0..4` | ドライバログレベル |
+| `ptr_cursor_speed` | `10..300` (%) | `100` | カーソル感度倍率（Layer 1/2 の低速モードにも比例連動） |
+| `ptr_scroll_speed` | `10..300` (%) | `100` | 2本指スクロール速度倍率 |
+| `ptr_rotation_deg` | `-180..180` (°) | `0` | 座標回転角度（親指の角度やテンティングに合わせて 1° 単位で調整可） |
+| `ptr_cursor_inv_x` | ON / OFF | `OFF` | カーソル X 軸反転 |
+| `ptr_cursor_inv_y` | ON / OFF | `OFF` | カーソル Y 軸反転 |
+| `ptr_scroll_inv_y` | ON / OFF | `OFF` | 縦スクロール反転（ナチュラルスクロール） |
+| `ptr_scroll_inv_x` | ON / OFF | `OFF` | 横スクロール反転 |
+
+#### B. 慣性（IQS9151 ドライバ内蔵 / `in_*` — 基本 4 項目 ＋ 詳細 8 項目）
+
+指の離れ判定と直前フレーム速度を用いる IQS9151 ドライバ内蔵の慣性処理です。専用 Web UI では基本 4 項目が常時表示され、詳細ゲート 8 項目は「詳細ゲート設定」に折りたたまれています。
+
+| 区分 | 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
+| --- | --- | --- | --- | --- |
+| 基本 | `in_cursor_enable` | ON / OFF | `ON` | 1本指カーソル慣性 ON/OFF |
+| 基本 | `in_cursor_decay` | `0..1000` | `950` | カーソル慣性の伸び（大きいほど長く滑る） |
+| 基本 | `in_scroll_enable` | ON / OFF | `ON` | 2本指スクロール慣性 ON/OFF |
+| 基本 | `in_scroll_decay` | `0..1000` | `980` | スクロール慣性の伸び（大きいほど長く滑る） |
+| 詳細 | `in_cursor_window_ms` | `1..500` (ms) | `60` | カーソル慣性の初速計算ウィンドウ |
+| 詳細 | `in_cursor_stale_ms` | `1..500` (ms) | `35` | カーソル最終移動から指離れまでの最大許容時間 |
+| 詳細 | `in_cursor_min_samples` | `1..12` | `2` | カーソル慣性開始に必要な直近フレーム数 |
+| 詳細 | `in_cursor_min_speed` | `1..500` | `10` | カーソル慣性開始に必要な最小平均速度 |
+| 詳細 | `in_scroll_window_ms` | `1..500` (ms) | `60` | スクロール慣性の初速計算ウィンドウ |
+| 詳細 | `in_scroll_stale_ms` | `1..500` (ms) | `35` | スクロール最終移動から指離れまでの最大許容時間 |
+| 詳細 | `in_scroll_min_samples` | `1..12` | `1` | スクロール慣性開始に必要な直近フレーム数 |
+| 詳細 | `in_scroll_min_speed` | `1..500` | `4` | スクロール慣性開始に必要な最小平均速度 |
+
+#### C. 1本指ジェスチャー（`1f_*` — 5 項目）
+
+| 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
+| --- | --- | --- | --- |
+| `1f_tap_enable` | ON / OFF | `ON` | 1本指タップ（MB1: 左クリック等） |
+| `1f_tap_drag_enable` | ON / OFF | `ON` | 1本指 TapDrag（タップ＆ドラッグ保持） |
+| `1f_tap_max_ms` | `1..1000` (ms) | `250` | 1本指タップ判定の最大時間 |
+| `1f_tap_move` | `1..1000` | `50` | 1本指タップ中の許容ブレ量 |
+| `1f_tap_drag_gap_ms` | `1..1000` (ms) | `160` | 1本指 TapDrag の 2 回目タッチ受付猶予 |
+
+#### D. 2本指ジェスチャー（`2f_*` — 11 項目）
+
+| 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
+| --- | --- | --- | --- |
+| `2f_tap_enable` | ON / OFF | `ON` | 2本指タップ（MB2: 右クリック等） |
+| `2f_tap_drag_enable` | ON / OFF | `ON` | 2本指 TapDrag |
+| `2f_tap_max_ms` | `1..1000` (ms) | `250` | 2本指タップ判定の最大時間 |
+| `2f_tap_move` | `1..1000` | `50` | 2本指タップ中の許容ブレ量（重心・距離） |
+| `2f_tap_drag_gap_ms` | `1..1000` (ms) | `200` | 2本指 TapDrag の 2 回目タッチ受付猶予 |
+| `2f_scroll_v_enable` | ON / OFF | `ON` | 2本指 縦スクロール |
+| `2f_scroll_h_enable` | ON / OFF | `ON` | 2本指 横スクロール |
+| `2f_scroll_start_move` | `1..2000` | `50` | 2本指スクロール開始しきい値 |
+| `2f_pinch_enable` | ON / OFF | `ON` | 2本指ピンチ（ZMOD + ホイール） |
+| `2f_pinch_start_dist` | `1..2000` | `100` | 2本指ピンチ開始しきい値 |
+| `2f_pinch_wheel_gain` | `1..100` (`x0.1`) | `40` | 2本指ピンチのホイール出力倍率（`10` = 1.0x） |
+
+#### E. 3本指ジェスチャー（`3f_*` — 6 項目）
+
+| 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
+| --- | --- | --- | --- |
+| `3f_tap_enable` | ON / OFF | `ON` | 3本指タップ（MB3: 中クリック等） |
+| `3f_tap_drag_enable` | ON / OFF | `ON` | 3本指 TapDrag |
+| `3f_tap_max_ms` | `1..1000` (ms) | `200` | 3本指タップ判定の最大時間 |
+| `3f_tap_move` | `1..1000` | `35` | 3本指タップ中の許容ブレ量 |
+| `3f_tap_drag_gap_ms` | `1..1000` (ms) | `200` | 3本指 TapDrag の 2 回目タッチ受付猶予 |
+| `3f_swipe_threshold` | `0..1000` | `200` | 3本指スワイプ（MB4〜7）発動距離（**`0` で無効化**） |
+
+---
+
+### 1-2. DYA Studio（キーマップ・スリープ設定）
+
+- **Keymap タブ**: 全キー・5Way スイッチ・トラックパッド仮想キー（MB1〜7 + ZMOD）の編集（プレビューに左右トラックパッドも表示）
+- **Settings タブ → Power Management**: アイドル／ディープスリープ時間の変更（既定: 5 分 / 60 分）
+
+---
+
+## 2. ファームウェアの Kconfig で設定する項目（基板固定・ビルド時設定）
+
+基板特性・IC 初期化パラメータおよびファクトリーリセット時の初期値を変更したい場合は、以下の `.conf` を編集してビルドします。
+
+- `zmk-config-LalaPadGen2/config/lalapadgen2.conf`（左右共通）
+- `zmk-config-LalaPadGen2/boards/shields/lalapadgen2/lalapadgen2_right.conf`（右手＝Central）
+- `zmk-config-LalaPadGen2/boards/shields/lalapadgen2/lalapadgen2_left.conf`（左手＝Peripheral）
+
+### 2-1. Driver Core / Web 連携
+
+| Kconfig名 | 既定値 | 入力値 | 概要 |
+| --- | --- | --- | --- |
+| `CONFIG_INPUT_IQS9151` | `y` | `y / n` | IQS9151 ドライバ有効化 |
+| `CONFIG_INPUT_IQS9151_CUSTOM_SETTINGS` | `y`（LaLaPadGen2） | `y / n` | `shininet__iqs9151`（41 項目）の Web 設定公開と NVS 永続化 |
+| `CONFIG_INPUT_IQS9151_LOG_LEVEL` | `INPUT_LOG_LEVEL` / `0` | `0..4` | ドライバログレベル |
 | `CONFIG_INPUT_IQS9151_INIT_PRIORITY` | `80` | `整数` | ドライバ初期化優先度 |
 
-### 2. Rotation
+### 2-2. IC レジスタ・ハードウェア固定値
 
-| Kconfig名 | Kconfig既定値 | 入力値 | 概要 |
+> [!WARNING]
+> 以下の項目はトラックパッド基板・電極特性に依存し起動時の IC 初期化（ATI）で使用されるため、通常は変更不要です。角度補正を行いたい場合は専用 Web UI の `ptr_rotation_deg` をご利用ください。
+
+| Kconfig名 | 既定値 | 入力値 | 概要 |
 | --- | --- | --- | --- |
-| `CONFIG_INPUT_IQS9151_ROTATE_0` | `y` | `y / n` | 回転なし |
-| `CONFIG_INPUT_IQS9151_ROTATE_90` | `n` | `y / n` | 90度回転 |
-| `CONFIG_INPUT_IQS9151_ROTATE_180` | `n` | `y / n` | 180度回転 |
-| `CONFIG_INPUT_IQS9151_ROTATE_270` | `n` | `y / n` | 270度回転 |
-
-### 3. IC Parameter Overrides
-
-| Kconfig名 | Kconfig既定値 | 入力値 | 概要 |
-| --- | --- | --- | --- |
-| `CONFIG_INPUT_IQS9151_RESOLUTION_X` | `2457` | `0..4095` | X解像度設定 |
-| `CONFIG_INPUT_IQS9151_RESOLUTION_Y` | `3072` | `0..4095` | Y解像度設定 |
-| `CONFIG_INPUT_IQS9151_ATI_TARGETCOUNT` | `400` | `0..1000` | Trackpad ATIターゲット |
-| `CONFIG_INPUT_IQS9151_DYNAMIC_FILTER_BOTTOM_SPEED` | `30` | `0..2047` | Dynamic Filter Bottom Speed |
-| `CONFIG_INPUT_IQS9151_DYNAMIC_FILTER_TOP_SPEED` | `511` | `0..2047` | Dynamic Filter Top Speed |
-| `CONFIG_INPUT_IQS9151_DYNAMIC_FILTER_BOTTOM_BETA` | `20` | `0..255` | Dynamic Filter Bottom Beta |
-
-### 4. Gesture Detection and Thresholds
-
-| Kconfig名 | Kconfig既定値 | 入力値 | 概要 |
-| --- | --- | --- | --- |
-| `CONFIG_INPUT_IQS9151_1F_TAP_ENABLE` | `y` | `y / n` | 1F Tap 有効/無効 |
-| `CONFIG_INPUT_IQS9151_1F_TAP_MAX_MS` | `250` | `1..1000` | 1F Tap/2回目Tap 判定の最大時間 |
-| `CONFIG_INPUT_IQS9151_1F_TAP_MOVE` | `50` | `1..1000` | 1F Tap 移動しきい値 |
-| `CONFIG_INPUT_IQS9151_1F_PRESSHOLD_ENABLE` | `y` | `y / n` | 1F TapDrag 有効/無効 |
-| `CONFIG_INPUT_IQS9151_1F_TAPDRAG_GAP_MAX_MS` | `160` | `1..1000` | 1F Tap後にBTN0を保持して2回目タッチを待つ最大時間 |
-| `CONFIG_INPUT_IQS9151_2F_TAP_ENABLE` | `y` | `y / n` | 2F Tap 有効/無効 |
-| `CONFIG_INPUT_IQS9151_2F_TAP_MAX_MS` | `250` | `1..1000` | 2F Tap 最大時間 |
-| `CONFIG_INPUT_IQS9151_2F_TAP_MOVE` | `50` | `1..1000` | 2F Tap 移動しきい値（重心/距離） |
-| `CONFIG_INPUT_IQS9151_2F_PRESSHOLD_ENABLE` | `y` | `y / n` | 2F TapDrag 有効/無効 |
-| `CONFIG_INPUT_IQS9151_2F_TAPDRAG_GAP_MAX_MS` | `200` | `1..1000` | 2F Tap後にBTN1を保持して2回目2Fタッチを待つ最大時間 |
-| `CONFIG_INPUT_IQS9151_SCROLL_X_ENABLE` | `y` | `y / n` | 2F 横スクロール有効/無効 |
-| `CONFIG_INPUT_IQS9151_SCROLL_Y_ENABLE` | `y` | `y / n` | 2F 縦スクロール有効/無効 |
-| `CONFIG_INPUT_IQS9151_2F_SCROLL_START_MOVE` | `50` | `1..2000` | 2F Scroll 開始しきい値 |
-| `CONFIG_INPUT_IQS9151_2F_PINCH_ENABLE` | `y` | `y / n` | 2F Pinch 有効/無効 |
-| `CONFIG_INPUT_IQS9151_2F_PINCH_START_DISTANCE` | `100` | `1..2000` | 2F Pinch 開始しきい値 |
-| `CONFIG_INPUT_IQS9151_2F_PINCH_WHEEL_GAIN_X10` | `40` | `1..100` | 2F Pinch `REL_WHEEL` ゲイン（x10） |
-| `CONFIG_INPUT_IQS9151_3F_TAP_ENABLE` | `y` | `y / n` | 3F Tap 有効/無効 |
-| `CONFIG_INPUT_IQS9151_3F_TAP_MAX_MS` | `200` | `1..1000` | 3F Tap 最大時間 |
-| `CONFIG_INPUT_IQS9151_3F_TAP_MOVE` | `35` | `1..1000` | 3F Tap 移動しきい値 |
-| `CONFIG_INPUT_IQS9151_3F_PRESSHOLD_ENABLE` | `y` | `y / n` | 3F TapDrag 有効/無効 |
-| `CONFIG_INPUT_IQS9151_3F_TAPDRAG_GAP_MAX_MS` | `200` | `1..1000` | 3F Tap後にBTN2を保持して2回目3Fタッチを待つ最大時間 |
-| `CONFIG_INPUT_IQS9151_3F_SWIPE_THRESHOLD` | `200` | `0..1000` | 3F Swipe しきい値 |
-
-### 5. Inertia
-
-| Kconfig名 | Kconfig既定値 | 入力値 | 概要 |
-| --- | --- | --- | --- |
-| `CONFIG_INPUT_IQS9151_CURSOR_INERTIA_ENABLE` | `y` | `y / n` | 1Fカーソル慣性 有効/無効 |
-| `CONFIG_INPUT_IQS9151_CURSOR_INERTIA_DECAY` | `950` | `0..1000` | 1Fカーソル慣性 減衰率 |
-| `CONFIG_INPUT_IQS9151_CURSOR_INERTIA_RECENT_WINDOW_MS` | `60` | `1..500` | 1Fカーソル慣性の recent-window 判定時間 |
-| `CONFIG_INPUT_IQS9151_CURSOR_INERTIA_STALE_GAP_MS` | `35` | `1..500` | 最終1F移動から release までの最大許容時間 |
-| `CONFIG_INPUT_IQS9151_CURSOR_INERTIA_MIN_SAMPLES` | `2` | `1..12` | 1Fカーソル慣性に必要な直近移動サンプル数 |
-| `CONFIG_INPUT_IQS9151_CURSOR_INERTIA_MIN_AVG_SPEED` | `10` | `1..500` | 1Fカーソル慣性に必要な平均速度 |
-| `CONFIG_INPUT_IQS9151_SCROLL_INERTIA_ENABLE` | `y` | `y / n` | 2Fスクロール慣性 有効/無効 |
-| `CONFIG_INPUT_IQS9151_SCROLL_INERTIA_DECAY` | `980` | `0..1000` | 2Fスクロール慣性 減衰率 |
-| `CONFIG_INPUT_IQS9151_SCROLL_INERTIA_RECENT_WINDOW_MS` | `60` | `1..500` | 2Fスクロール慣性の recent-window 判定時間 |
-| `CONFIG_INPUT_IQS9151_SCROLL_INERTIA_STALE_GAP_MS` | `35` | `1..500` | 最終2Fスクロールから release までの最大許容時間 |
-| `CONFIG_INPUT_IQS9151_SCROLL_INERTIA_MIN_SAMPLES` | `1` | `1..12` | 2Fスクロール慣性に必要な直近スクロールサンプル数 |
-| `CONFIG_INPUT_IQS9151_SCROLL_INERTIA_MIN_AVG_SPEED` | `4` | `1..500` | 2Fスクロール慣性に必要な平均速度 |
-
-### 6. Test
-
-| Kconfig名 | Kconfig既定値 | 入力値 | 概要 |
-| --- | --- | --- | --- |
-| `CONFIG_INPUT_IQS9151_TEST` | `n` | `y / n` | ZTEST用の内部テストフック有効化（`depends on ZTEST`） |
+| `CONFIG_INPUT_IQS9151_ROTATE_0` / `_90` / `_180` / `_270` | `ROTATE_0=y` | choice | IC 側の 90° 単位ハードウェア座標回転 |
+| `CONFIG_INPUT_IQS9151_RESOLUTION_X` | `2457` | `0..4095` | X 解像度設定（`0x11E6`） |
+| `CONFIG_INPUT_IQS9151_RESOLUTION_Y` | `3072` | `0..4095` | Y 解像度設定（`0x11E8`） |
+| `CONFIG_INPUT_IQS9151_ATI_TARGETCOUNT` | `400` | `0..1000` | Trackpad ATI ターゲット（`0x119A`） |
+| `CONFIG_INPUT_IQS9151_DYNAMIC_FILTER_BOTTOM_SPEED` | `30` | `0..2047` | Dynamic Filter Bottom Speed（`0x11EA`） |
+| `CONFIG_INPUT_IQS9151_DYNAMIC_FILTER_TOP_SPEED` | `511` | `0..2047` | Dynamic Filter Top Speed（`0x11EC`） |
+| `CONFIG_INPUT_IQS9151_DYNAMIC_FILTER_BOTTOM_BETA` | `20` | `0..255` | Dynamic Filter Bottom Beta（`0x11EE`） |

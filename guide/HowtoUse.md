@@ -48,7 +48,7 @@
 | デフォルトレイヤー | 通常入力用の基本レイヤーです。文字入力と基本操作を中心に割り当てています。 |
 | セカンダリレイヤー | 数字入力用レイヤーです。左手側は数字列、右手側はテンキー配列を利用できます。 |
 | ターシャリレイヤー | 補助操作レイヤーです。左手側は記号入力、右手側はカーソル操作などを割り当てています。 |
-| システムレイヤー | システム操作レイヤーです。左手側にファンクションキー、右手側にUSB/BLE切替、BLE接続先切替、システムリセット、トラックパッド感度設定などを配置しています。 |
+| システムレイヤー | システム操作レイヤーです。左手側にファンクションキー、右手側にUSB/BLE切替、BLE接続先切替、システムリセット、`Studio Unlock`（DYA Studio の BLE 接続・ロック解除）などを配置しています。 |
 
 ### キーマップ全体
 
@@ -59,7 +59,8 @@
 > - 下段小文字で表現されるキー（LSHIFTや"="など）は長押しによって出力されます。
 > - F6-10は全角半角英数変換です（USキーボード標準）F6かな、F7カナ、F8ｶﾅ、F9ｋａｎａ、F10kana
 > - システムレイヤーはLayer2と3キーの同時押しによって切り替わります。
-> - CURSOR/SCROLL SpeedUp/Dnキーの押下によってトラックパッドの感度を調整できます。Speed Resetキーで初期化できます。この設定は電源OFFにしても保持されます。
+> - キーマップ編集やスリープ設定は [DYA Studio](https://studio.dya.cormoran.works/)、トラックパッドの詳細調整（感度・回転・慣性・ジェスチャー）は専用 Web UI の [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) からビルド不要で調整・保存できます。
+> - ワイヤレス（BLE）経由で接続する場合は、システムレイヤーに配置された `Studio Unlock` キー（右手側 `N` の位置）を押してからブラウザ側で接続してください。
   
 
 <img width="732" height="1848" alt="my_keymap" src="https://github.com/user-attachments/assets/1974d10a-f3eb-41ab-810a-c80663e8854d" />
@@ -102,12 +103,17 @@
 - これにより、ホールド中はマウスのドラッグのような操作が可能です。
 - 遠くまでドラッグしたい場合、右手でTapDragを発動したまま、左手側でカーソルを移動といった操作が可能です。
 - ２本指３本指の場合、TapDragを開始したら、抑えている指の数を１本に減らすと移動できるようになります。
-- 発動条件のしきい値（ミリ秒）は、キーボードのコンフィグファイルで変更可能です。
+- 発動条件のしきい値（ミリ秒）は、[IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) の「ジェスチャー」タブから変更可能です。
 
 ### トラックパッドのチューニング
-- ファームウェアのコンフィグを変更することで、慣性の有効無効化や効きの強さ、各種ジェスチャの発動閾値などをチューニングが可能です。
-- 設定可能なコンフィグの一覧は[LaLaPadGen2で設定可能なコンフィグ一覧](./ConfigList.md)を参照してください。
-- コンフィグを変更するためには[LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)を自分用のコピーとしてフォークする必要があります。
+- **IQS9151 Trackpad Studio からの調整（推奨・ビルド不要）**:
+  - [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/)（DYA Studio の `Subsystems` タブからも起動可能）へ USB または BLE で接続すると、以下の全項目を **左右連動** または **右手（Central）/ 左手（Peripheral 1）個別** にリアルタイム調整できます。
+    - **ポインター・回転**: カーソル感度、スクロール速度、任意角度の回転（`-180°〜180°`）、軸反転（ナチュラルスクロール等）
+    - **慣性**: カーソル慣性・スクロール慣性の ON/OFF、減衰率（滑りの長さ）、詳細ゲート設定
+    - **ジェスチャー**: 1〜3本指タップ、TapDrag 猶予時間、スクロール／ピンチ感度、3本指スワイプ発動距離
+  - スライダー変更は即座に RAM へ反映されてテストパッド上で確認でき、**`Flash へ保存 (Save)`** を押すと電源オフ後も保持されます。
+- 設定項目の一覧は [LaLaPadGen2で設定可能なコンフィグ一覧](./ConfigList.md) を参照してください。
+- 基板依存の IC 初期値まで変更したい場合は、[LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) をフォークして `.conf` を編集・ビルドします。
 
 ## キーマップの変更
 LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー、5Wayスイッチ、トラックパッドジェスチャー出力などの動作をユーザーが自由に編集できます。
@@ -130,17 +136,21 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 
 
   
-### [ZMK Studio（ベータ版）](https://zmk.studio/)を使用
-- Webブラウザ上で簡単に編集可能（USB経由）
-- ネイティブアプリ版を使えば無線接続のまま編集可能
-- ファームウェアのビルド不要
-    
+### [DYA Studio](https://studio.dya.cormoran.works/) ＆ [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) を使用（推奨・ビルド不要）
+- **キーマップ・スリープ設定**: [DYA Studio](https://studio.dya.cormoran.works/) でキー配置やレイヤー、スリープ時間を編集できます。
+- **トラックパッド詳細設定**: [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/)（DYA Studio の `Subsystems` タブからもリンク起動可能）で感度・回転・慣性・ジェスチャーを左右別または左右連動で調整・保存できます。
+- **USB 接続**: 右手側（セントラル）を PC に USB 接続し、「USB で接続」を選択します。
+- **BLE（無線）接続**: システムレイヤーの `Studio Unlock` キー（`MO(1)+MO(2)+N`）を押した状態で、「Bluetooth で接続」を選択します。
+- ファームウェアの再ビルドや GitHub アカウントは不要です。
 
-### [KeymapEditor](https://nickcoutsos.github.io/keymap-editor/)を使用（推奨）
-- Webブラウザ上で簡単に編集可能
-- ZMK Studioより詳細な設定が可能
-- ファームウェアをビルドするためにGitHubアカウントが必要です
-- [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)を自分用のコピーとしてフォークする必要があります。
+### [ZMK Studio](https://zmk.studio/)を使用
+- 公式 ZMK Studio でも基本的なキーマップ編集が可能です（USB 経由 / ネイティブアプリ版は無線対応）。
+- トラックパッドの詳細設定まで Web で完結させたい場合は上記の **DYA Studio** を推奨します。
+
+
+### [KeymapEditor](https://nickcoutsos.github.io/keymap-editor/)を使用
+- Webブラウザ上でキーマップファイルを編集し、GitHub Actions でビルドする方法です。
+- GitHub アカウントと [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) のフォークが必要です。
   
 
 ### ファームウェアを直接カスタマイズ
