@@ -107,7 +107,7 @@
 ### トラックパッドのチューニング
 - ファームウェアのコンフィグを変更することで、慣性の有効無効化や効きの強さ、各種ジェスチャの発動閾値などをチューニングが可能です。
 - 設定可能なコンフィグの一覧は[LaLaPadGen2で設定可能なコンフィグ一覧](./ConfigList.md)を参照してください。
-- コンフィグを変更するためには[LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)を自分用のコピーとしてフォークする必要があります。
+- コンフィグを変更するためには[LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)のページ右上にある `Use this template` → `Create a new repository` から、自分用のリポジトリを作成する必要があります（Fork ではなくテンプレートからの新規作成を推奨します。Private リポジトリとしても作成可能です）。
 
 ## キーマップの変更
 LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー、5Wayスイッチ、トラックパッドジェスチャー出力などの動作をユーザーが自由に編集できます。
@@ -121,15 +121,6 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 > - 本稿で扱いきれなかった具体的な作業手順やTIPS等がインターネット上に無数に公開されているので、適宜閲覧することを推奨いたします。
 > - ChatGPTを初めとするLLMにやりたいことを質問すると、的確な回答が得られると思います。
 
-
-> [!TIP]
-> - Github何もわからない人向けに、参考になりそうな[ガイド](https://note.com/razily/n/n42bdfaf4edb5?sub_rt=share_pb)を見つけたので紹介しておきます。
-
-[<img width="1280" height="670" alt="image" src="https://github.com/user-attachments/assets/5eec639b-35c4-4975-ae42-ac71f470a65a" />](https://note.com/razily/n/n42bdfaf4edb5?sub_rt=share_pb)
-
-
-
-  
 ### [ZMK Studio（ベータ版）](https://zmk.studio/)を使用
 - Webブラウザ上で簡単に編集可能（USB経由）
 - ネイティブアプリ版を使えば無線接続のまま編集可能
@@ -140,14 +131,14 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 - Webブラウザ上で簡単に編集可能
 - ZMK Studioより詳細な設定が可能
 - ファームウェアをビルドするためにGitHubアカウントが必要です
-- [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)を自分用のコピーとしてフォークする必要があります。
+- [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)のページ右上にある `Use this template` → `Create a new repository` から、自分用のリポジトリを作成する必要があります（Fork ではなくテンプレートからの新規作成を推奨します。Private リポジトリとしても作成可能です）。
   
 
 ### ファームウェアを直接カスタマイズ
 - ZMKのすべての機能を利用できます
 - キーボードのプロパティを変更できます（トラックパッドの細かい挙動やスリープ時間の閾値調整等）
 - ファームウェアをビルドするためにGitHubアカウントが必要です
-- [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)を自分用のコピーとしてフォークする必要があります。
+- [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)のページ右上にある `Use this template` → `Create a new repository` から、自分用のリポジトリを作成する必要があります（Fork ではなくテンプレートからの新規作成を推奨します。Private リポジトリとしても作成可能です）。
     
     - [LaLaPadGen2で設定可能なコンフィグ一覧](./ConfigList.md)
  
