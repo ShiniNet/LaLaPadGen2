@@ -114,7 +114,7 @@
     - **ジェスチャー**: 1〜3本指タップ、TapDrag 猶予時間・TapDrag ロック、2本指スクロール X/Y 軸スナップ（角度しきい値指定可）、スクロール／ピンチ感度、3本指スワイプ発動距離
   - スライダー変更は即座に RAM へ反映されてテストパッド上で確認でき、**`Flash へ保存 (Save)`** を押すと電源オフ後も保持されます。
 - 設定項目の一覧は [LaLaPadGen2で設定可能なコンフィグ一覧](./ConfigList.md) を参照してください。
-- 基板依存の IC 初期値まで変更したい場合は、[LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) をフォークして `.conf` を編集・ビルドします。
+- 基板依存の IC 初期値まで変更したい場合は、[LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) のページ右上にある `Use this template` → `Create a new repository` から自分用のリポジトリを作成し、`.conf` を編集・ビルドします。
 
 ## キーマップの変更
 LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー、5Wayスイッチ、トラックパッドジェスチャー出力などの動作をユーザーが自由に編集できます。
@@ -128,15 +128,6 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 > - 本稿で扱いきれなかった具体的な作業手順やTIPS等がインターネット上に無数に公開されているので、適宜閲覧することを推奨いたします。
 > - ChatGPTを初めとするLLMにやりたいことを質問すると、的確な回答が得られると思います。
 
-
-> [!TIP]
-> - Github何もわからない人向けに、参考になりそうな[ガイド](https://note.com/razily/n/n42bdfaf4edb5?sub_rt=share_pb)を見つけたので紹介しておきます。
-
-[<img width="1280" height="670" alt="image" src="https://github.com/user-attachments/assets/5eec639b-35c4-4975-ae42-ac71f470a65a" />](https://note.com/razily/n/n42bdfaf4edb5?sub_rt=share_pb)
-
-
-
-  
 ### [DYA Studio](https://studio.dya.cormoran.works/) ＆ [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) を使用（推奨・ビルド不要）
 - **キーマップ・スリープ設定**: [DYA Studio](https://studio.dya.cormoran.works/) でキー配置やレイヤー、スリープ時間を編集できます。
 - **トラックパッド詳細設定**: [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/)（DYA Studio の `Subsystems` タブからもリンク起動可能）で感度・回転・慣性・ジェスチャーを左右別または左右連動で調整・保存できます。
@@ -167,14 +158,14 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 
 ### [KeymapEditor](https://nickcoutsos.github.io/keymap-editor/)を使用
 - Webブラウザ上でキーマップファイルを編集し、GitHub Actions でビルドする方法です。
-- GitHub アカウントと [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) のフォークが必要です。
+- GitHub アカウントと、[LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) からテンプレートで作成した自分用のリポジトリ（`Use this template` → `Create a new repository`）が必要です。
   
 
 ### ファームウェアを直接カスタマイズ
 - ZMKのすべての機能を利用できます
 - キーボードのプロパティを変更できます（トラックパッドの細かい挙動やスリープ時間の閾値調整等）
 - ファームウェアをビルドするためにGitHubアカウントが必要です
-- [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2)を自分用のコピーとしてフォークする必要があります。
+- [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) のページ右上にある `Use this template` → `Create a new repository` から、自分用のリポジトリを作成する必要があります（Fork ではなくテンプレートからの新規作成を推奨します。Private リポジトリとしても作成可能です）。
     
     - [LaLaPadGen2で設定可能なコンフィグ一覧](./ConfigList.md)
  
