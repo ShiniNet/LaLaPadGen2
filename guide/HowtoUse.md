@@ -65,6 +65,28 @@
 
 <img width="732" height="1848" alt="my_keymap" src="https://github.com/user-attachments/assets/1974d10a-f3eb-41ab-810a-c80663e8854d" />
 
+### 左手小指の Z＆Shift とカスタム Mod-Tap について
+
+LaLaPadGen2 のデフォルトキーマップでは、左手小指（`Z` の位置）に **単押しで `Z`・長押しで `LEFT_SHIFT`** として動作する専用チューニング済みの Mod-Tap（**`Mod-Tap (Shift Bal)`**）を割り当てています。
+
+汎用的なタップ優先 Mod-Tap（`Mod-Tap (Tap-Pref)`）をそのまま Shift に使うと、「Shift 反映までの約 0.2 秒のラグ」「FPS の WASD 操作中に走ろうとすると `Z` が暴発する」「大文字入力（例：`Tanaka`）が `ztanaka` になる」といった問題が起きやすいため、あらかじめ Shift 運用向けにチューニングした Behavior を 2 種類組み込んでいます。
+
+#### 利用可能な Mod-Tap Behavior 一覧（DYA Studio からビルド不要で切替可能）
+
+| DYA Studio 表示名 | keymap 記法 | 判定方式 / 主な設定 | 特徴・おすすめの用途 |
+| --- | --- | --- | --- |
+| **`Mod-Tap (Shift Bal)`** | `&mt_sft_b` | `balanced` / 140ms / 押下即 Shift（`hold-while-undecided`） | **左手小指 `LSHIFT / Z` のデフォルト。** 押下直後から遅延 0ms で Shift が効き、Shift＋マウスクリックや WASD 中のダッシュが快適に行えます。Shift を押したまま別キーを押して離すと Shift 確定、`zu / ze / zo` 等のロール打ちでは `Z` を優先するため、日常タイピングとゲームの両立におすすめです。 |
+| **`Mod-Tap (Shift Hold)`** | `&mt_sft_h` | `hold-preferred` / 140ms / 押下即 Shift（`hold-while-undecided`） | **Shift 最優先型。** Shift 押下中に別キーを押した瞬間に Shift 確定します。Shift を早めに離す癖がある方（`Tanaka` が `ztanaka` になりやすい方）や FPS での即時反応を最重視する方におすすめです。（※ `zu / ze / zo` を指を重ねてロール打ちすると大文字になりやすいため、`Z` を離してから次のキーを押す必要があります） |
+| **`Mod-Tap (Tap-Pref)`** | `&mt2` | `tap-preferred` / 200ms / `quick-tap` 200ms / `prior-idle` 125ms | **右手 `= / -` のデフォルト。** 連続タイピング中の誤爆を防ぐタップ最優先の汎用 Mod-Tap です。文字・記号キーに補助的な長押しを割り当てたい場合に向いています。 |
+| **`Mod-Tap`** | `&mt` | `hold-preferred` / 200ms / `quick-tap` 200ms | ZMK 標準の汎用 Mod-Tap です。 |
+
+> [!TIP]
+> - **DYA Studio での切り替え・流用**: キーマップ編集画面で変更したいキーを選び、Behavior 検索欄に `Mod-Tap` または `Shift` と入力すると上記の Behavior が一覧に表示されます。左手小指の `Shift Bal` / `Shift Hold` の切り替えはもちろん、右小指（`RIGHT_SHIFT` / `/` など）への流用もファームウェア再ビルド不要で行えます。
+> - **Shift 専用 Mod-Tap の補足**:
+>   - `Mod-Tap (Shift Bal)` / `Mod-Tap (Shift Hold)` は押下と同時に仮で Shift を送出する仕組みのため、**外部マウスで 140ms 未満の極短時間 Shift＋クリック**を行った場合、Shift を離した瞬間に `Z` が 1 文字出力されることがあります（※本体内蔵トラックパッドのタップはキー入力として認識されるため発生しません）。
+>   - Windows の「固定キー機能（Shift 5連打）」が有効な場合、`Z` を連続 5 回タップすると反応することがあります。
+>   - FPS 等で誤爆を完全にゼロにしたい場合は、親指の専用 `LEFT_SHIFT` キーを使用するか、DYA Studio でゲーム用レイヤーを追加して左小指を通常の `LEFT_SHIFT` に設定する運用もおすすめです。
+
 
 ## トラックパッドの機能
 
