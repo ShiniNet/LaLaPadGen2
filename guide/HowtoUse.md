@@ -59,7 +59,7 @@
 > - 下段小文字で表現されるキー（LSHIFTや"="など）は長押しによって出力されます。
 > - F6-10は全角半角英数変換です（USキーボード標準）F6かな、F7カナ、F8ｶﾅ、F9ｋａｎａ、F10kana
 > - システムレイヤーはLayer2と3キーの同時押しによって切り替わります。
-> - キーマップ編集やスリープ設定は [DYA Studio](https://studio.dya.cormoran.works/)、トラックパッドの詳細調整（感度・回転・慣性・ジェスチャー）は専用 Web UI の [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) からビルド不要で調整・保存できます。
+> - キーマップ編集、マクロ・コンボ・タップダンス、スリープ設定、OS 自動検出によるデフォルトレイヤー切替、各種診断・バッテリー履歴などは [DYA Studio](https://studio.dya.cormoran.works/)、トラックパッドの詳細調整（感度・回転・慣性・ジェスチャー）は専用 Web UI の [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) からビルド不要で調整・保存できます。
 > - ワイヤレス（BLE）経由で接続する際、Studio ロックの解除を求められた場合はシステムレイヤーの `Studio Unlock` キー（右手側 `N` の位置）を **1回押して離す** ことで解除されます（長押し・トグル不要。標準ファームウェアは常時アンロック設定のため、通常は押さなくてもそのまま接続可能です）。
   
 
@@ -129,7 +129,7 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 > - ChatGPTを初めとするLLMにやりたいことを質問すると、的確な回答が得られると思います。
 
 ### [DYA Studio](https://studio.dya.cormoran.works/) ＆ [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) を使用（推奨・ビルド不要）
-- **キーマップ・スリープ設定**: [DYA Studio](https://studio.dya.cormoran.works/) でキー配置やレイヤー、スリープ時間を編集できます。
+- **キーマップ・各種拡張設定・診断**: [DYA Studio](https://studio.dya.cormoran.works/) でキー配置やレイヤー、スリープ時間に加え、ランタイムマクロ／コンボ／タップダンス、BLE 接続管理、OS 自動検出・デフォルトレイヤー自動切替、デバイス情報・キースキャン診断・バッテリー履歴・タイピングヒートマップを利用できます。
 - **トラックパッド詳細設定**: [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/)（DYA Studio の `Subsystems` タブからもリンク起動可能）で感度・回転・慣性・ジェスチャーを左右別または左右連動で調整・保存できます。
 - **USB 接続**: 右手側（セントラル）を PC に USB 接続し、「USB で接続」を選択します（※Android 版 Chrome は Web Serial 非対応のため USB 接続不可）。
 - **BLE（無線）接続**:
