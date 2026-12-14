@@ -60,7 +60,7 @@
 > - F6-10は全角半角英数変換です（USキーボード標準）F6かな、F7カナ、F8ｶﾅ、F9ｋａｎａ、F10kana
 > - システムレイヤーはLayer2と3キーの同時押しによって切り替わります。
 > - キーマップ編集、マクロ・コンボ・タップダンス、スリープ設定、OS 自動検出によるデフォルトレイヤー切替、各種診断・バッテリー履歴などは [DYA Studio](https://studio.dya.cormoran.works/)、トラックパッドの詳細調整（感度・回転・慣性・ジェスチャー）は専用 Web UI の [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) からビルド不要で調整・保存できます。
-> - ワイヤレス（BLE）経由で接続する際、Studio ロックの解除を求められた場合はシステムレイヤーの `Studio Unlock` キー（右手側 `N` の位置）を **1回押して離す** ことで解除されます（長押し・トグル不要。標準ファームウェアは常時アンロック設定のため、通常は押さなくてもそのまま接続可能です）。
+> - ワイヤレス（BLE）経由で接続する前（デバイス検出用）や、Studio 上でロック解除を求められた場合は、システムレイヤーの `Studio Unlock` キー（右手側 `N` の位置：`MO(1)+MO(2)+N`）を **1回押して離す** ことでロック解除・BLE 検出が可能になります（長押し・トグル不要。約10分間無操作、または切断で自動的に再ロックされます）。
   
 
 <img width="732" height="1848" alt="my_keymap" src="https://github.com/user-attachments/assets/1974d10a-f3eb-41ab-810a-c80663e8854d" />
@@ -156,20 +156,24 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 - **USB 接続**: 右手側（セントラル）を PC に USB 接続し、「USB で接続」を選択します（※Android 版 Chrome は Web Serial 非対応のため USB 接続不可）。
 - **BLE（無線）接続**:
   1. あらかじめ PC / 端末の OS 側 Bluetooth 設定で右手側（セントラル）とペアリングしておきます。
-  2. 右手側の **USB ケーブルは抜いた状態** にし、Web Bluetooth 対応ブラウザ（Chrome / Edge / Brave 等。※Firefox・Safari は非対応、iOS は Bluefy アプリが必要）で DYA Studio を開きます。
-  3. 画面の Bluetooth 接続アイコンを押し、デバイス選択ポップアップから `LalapadGen2` を選んで接続します。
-  4. もし画面上でロック解除（Unlock）を求められた場合は、システムレイヤーの `Studio Unlock` キー（`MO(1)+MO(2)` を押しながら右手側 `N` の位置）を **1回押して離します**（長押しし続ける必要はありません。トグルではなく解除専用の一方通行の操作で、標準ファームウェアでは常時アンロック設定のため通常は操作不要です）。
+  2. 右手側の **USB ケーブルは抜いた状態** にし、Web Bluetooth 対応ブラウザ（**Google Chrome / Microsoft Edge 推奨**。※Firefox・Safari は非対応、Brave は非推奨、iOS は Bluefy アプリが必要）で DYA Studio を開きます。
+  3. ブラウザ側で接続ボタンを押す前に、キーボードのシステムレイヤーにある **`Studio Unlock` キー（`MO(1)+MO(2)` を押しながら右手側 `N` の位置）を 1 回押して離します**（長押し・トグル不要。Windows / macOS 等で PC と BLE 接続中のキーボードをブラウザから検出するために必要です）。
+  4. 画面の Bluetooth 接続アイコンを押し、デバイス選択ポップアップから `LalapadGen2` を選んで接続します（約 10 分間無操作または切断で自動的に再ロックされ、不要な BLE 広告も停止します）。
 - ファームウェアの再ビルドや GitHub アカウントは不要です。
 
-#### BLE 接続できない・デバイスが表示されない場合の対処法
+#### BLE 接続できない・デバイスが表示されない・再接続できない場合の対処法
 1. **ブラウザの Web Bluetooth 設定を確認する**（接続ボタンを押してもデバイス選択ポップアップが出ない／コンソールに `Web Bluetooth API globally disabled` と出る場合）
    - **Google Chrome**: アドレスバーに `chrome://settings/content/bluetoothDevices` を入力して開き、**「サイトから Bluetooth デバイスへの接続リクエストを許可する」** を ON にしてブラウザを再起動します。
    - **Microsoft Edge**: アドレスバーに `edge://settings/content/bluetoothDevices` を入力して開き、**「サイトが Bluetooth デバイスへの接続を要求できるようにする」** を ON にしてブラウザを再起動します。
-   - **Brave**: プライバシー保護のためデフォルトで Web Bluetooth が無効になっています。アドレスバーに `brave://flags/#brave-web-bluetooth-api` を入力して **`Enabled`** に変更し、右下の「再起動（Relaunch）」で Brave を再起動してください。
+   - **Brave（非推奨）**: プライバシー保護のため Web Bluetooth がデフォルト無効（実験的フラグ扱い）であり、フラグを有効化しても DYA Studio への BLE 接続が完了しない事象を確認しています。BLE 接続には **Google Chrome** または **Microsoft Edge** をご利用ください。
 2. **スキャン画面に `LalapadGen2` が表示されない場合**
-   - キーボードの **右手側（セントラル）をリセット（または電源入れ直し）** し、ブラウザ側で **再スキャン** を行うと検出されることがあります。
+   - キーボードの **`Studio Unlock` キー（`MO(1)+MO(2)+N`）を 1 回押して離し**、ブラウザ側で **再スキャン** してください（すでに PC と BLE 接続済みの場合、ロック状態では省電力のため BLE 広告が停止しています）。
+   - それでも検出されない場合は、右手側（セントラル）をリセット（または電源入れ直し）してから再スキャンしてください。
    - DYA Studio や IQS9151 Trackpad Studio の他タブが開いている場合はすべて閉じてください（Studio RPC は同時に 1 接続のみ対応）。
-3. **選択後に `Connection timed out: the device did not respond.` になる場合**
+3. **BLE で一度切断したあと、再接続すると「接続中」のまま画面が固まる場合**
+   - Windows 版ブラウザの Web Bluetooth と DYA Studio 側の既知挙動により、同一タブで BLE の切断→再接続を繰り返すと接続中のまま停止することがあります。
+   - **ブラウザのタブをリロード（`F5`）してから**、改めて `Studio Unlock`（`MO(1)+MO(2)+N`）→ Bluetooth 接続を行ってください。DYA Studio と IQS9151 Trackpad Studio を頻繁に行き来して調整する場合は、USB 接続の利用をおすすめします。
+4. **選択後に `Connection timed out: the device did not respond.` になる場合**
    - 右手側に USB ケーブルが接続されている場合は抜いてお試しください。
    - OS の Bluetooth 設定から `LalapadGen2` を一度削除し、キーボード側で `&bt BT_CLR`（`MO(1)+MO(2)+I`）を実行してから新規にペアリングし直してください。
 
