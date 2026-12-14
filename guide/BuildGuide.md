@@ -257,8 +257,9 @@
 ![IMG_20260212_192502](https://github.com/user-attachments/assets/9fa0479c-29bd-48cc-ae65-c62b75fd0497)<BR/>
 
 - マウントされたドライブがフォルダとして自動的に開くので `.uf2` をコピーします。
-- 右手側には`lalapadgen2_right*.uf2`をコピーします。
-- 左手側には`lalapadgen2_left*.uf2`をコピーします。
+- ZIP 展開後、用途に合わせて **`right_central/`（標準・右手セントラル）** または **`left_central/`（左手セントラル）** のどちらか一方のフォルダのみを使用してください。
+  - **標準（`right_central/` フォルダ）**: 右手側に `lalapadgen2_right_central*.uf2`、左手側に `lalapadgen2_left_peripheral*.uf2` をコピーします。
+  - **左手セントラル（`left_central/` フォルダ）**: 左手側に `lalapadgen2_left_central*.uf2`、右手側に `lalapadgen2_right_peripheral*.uf2` をコピーします。
 
 <img width="877" height="562" alt="2026-02-23_20h11_11" src="https://github.com/user-attachments/assets/caa0adad-ba58-4ed5-ad7c-54b335c29ae3" /><BR/>
 
@@ -276,11 +277,11 @@
 ![IMG_20260212_192622](https://github.com/user-attachments/assets/49b2845f-56d0-4509-8e56-36ffc3812f3c)<BR/>
 
 ### キー入力の動作確認
-- 右手側、左手側の順番でUSBを接続し、左右間のペアリングの確認をしてください。USBケーブルが2本必要です。
-- 左手側を起動した時に緑→青のLEDが点灯したら左右間のペアリングに成功しています。
+- **セントラル側 → ペリフェラル側**の順番（標準構成では右手側 → 左手側）でUSBを接続し、左右間のペアリングの確認をしてください。USBケーブルが2本必要です。
+- ペリフェラル側を起動した時に緑→青のLEDが点灯したら左右間のペアリングに成功しています。
 
 > [!WARNING]
-> - 左手側が起動しても緑→赤とLEDが点灯する場合、ペアリングに失敗しています。
+> - ペリフェラル側が起動しても緑→赤とLEDが点灯する場合、ペアリングに失敗しています。
 > - 左右どちらも一度電源を落としてから手順を再試行してみてください。
 > - それでも解決しない場合、一度リセットファームウェア（ZIPファイルに同梱）をマイコンに書き込んで初期化したのち、再び通常のファームウェア書き込みから手順をやり直してみてください。
 

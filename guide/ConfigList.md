@@ -107,9 +107,9 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 基板特性・IC 初期化パラメータおよびファクトリーリセット時の初期値を変更したい場合は、以下の `.conf` を編集してビルドします。
 （※ 上記 1-1 の 52 項目すべてにも対応する `CONFIG_INPUT_IQS9151_*` が存在し、`.conf` で指定すると Web UI 側のデフォルト値／Reset 復帰値になります。全 Kconfig 一覧は [`zmk-driver-iqs9151` の Kconfig Reference](https://github.com/ShiniNet/zmk-driver-iqs9151/blob/main/documents/iqs9151_kconfig_reference.md) を参照してください。）
 
-- `zmk-config-LalaPadGen2/config/lalapadgen2.conf`（左右共通）
-- `zmk-config-LalaPadGen2/boards/shields/lalapadgen2/lalapadgen2_right.conf`（右手＝Central）
-- `zmk-config-LalaPadGen2/boards/shields/lalapadgen2/lalapadgen2_left.conf`（左手＝Peripheral）
+- `zmk-config-LalaPadGen2/config/lalapadgen2.conf`（左右・全構成共通：IQS9151 ハードウェア値・デフォルト設定含む）
+- `zmk-config-LalaPadGen2/boards/shields/lalapadgen2/Kconfig.defconfig`（Central 共通の DYA Studio 設定 / Peripheral 共通のリレー設定）
+- `zmk-config-LalaPadGen2/boards/shields/lalapadgen2/lalapadgen2_*_{central,peripheral}.conf`（ZMK コア既定値の最小上書き）
 
 ### 2-1. Driver Core / Web 連携
 
