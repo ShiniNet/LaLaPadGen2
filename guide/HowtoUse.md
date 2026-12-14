@@ -45,10 +45,10 @@
 
 | レイヤー | 概要 |
 | --- | --- |
-| デフォルトレイヤー | 通常入力用の基本レイヤーです。文字入力と基本操作を中心に割り当てています。 |
-| セカンダリレイヤー | 数字入力用レイヤーです。左手側は数字列、右手側はテンキー配列を利用できます。 |
-| ターシャリレイヤー | 補助操作レイヤーです。左手側は記号入力、右手側はカーソル操作などを割り当てています。 |
-| システムレイヤー | システム操作レイヤーです。左手側にファンクションキー、右手側にUSB/BLE切替、BLE接続先切替、システムリセット、`Studio Unlock`（DYA Studio の BLE 接続・ロック解除）などを配置しています。 |
+| Layer 0（デフォルト） | 通常入力用の基本レイヤーです。文字入力と基本操作を中心に割り当てています。 |
+| Layer 1（セカンダリ） | 数字入力用レイヤーです。左手側は数字列、右手側はテンキー配列を利用できます。 |
+| Layer 2（ターシャリ） | 補助操作レイヤーです。左手側は記号入力、右手側はカーソル操作などを割り当てています。 |
+| Layer 3（システム） | システム操作レイヤーです。左手側にファンクションキー、右手側にUSB/BLE切替、BLE接続先切替、システムリセット、`Studio Unlock`（DYA Studio 等のロック解除・BLE 検出）などを配置しています。 |
 
 ### キーマップ全体
 
@@ -58,9 +58,8 @@
 > - ESC、TABは表記のある隣り合うキーを同時押しすることで出力されます。
 > - 下段小文字で表現されるキー（LSHIFTや"="など）は長押しによって出力されます。
 > - F6-10は全角半角英数変換です（USキーボード標準）F6かな、F7カナ、F8ｶﾅ、F9ｋａｎａ、F10kana
-> - システムレイヤーはLayer2と3キーの同時押しによって切り替わります。
-> - キーマップ編集、マクロ・コンボ・タップダンス、スリープ設定、OS 自動検出によるデフォルトレイヤー切替、各種診断・バッテリー履歴などは [DYA Studio](https://studio.dya.cormoran.works/)、トラックパッドの詳細調整（感度・回転・慣性・ジェスチャー）は専用 Web UI の [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) からビルド不要で調整・保存できます。
-> - ワイヤレス（BLE）経由で接続する前（デバイス検出用）や、Studio 上でロック解除を求められた場合は、システムレイヤーの `Studio Unlock` キー（右手側 `N` の位置：`MO(1)+MO(2)+N`）を **1回押して離す** ことでロック解除・BLE 検出が可能になります（長押し・トグル不要。約10分間無操作、または切断で自動的に再ロックされます）。
+> - Layer 3（システムレイヤー）は、左右の親指にある `MO(1)` と `MO(2)` キーを同時押しすることで切り替わります。
+> - キーマップや各種設定は [DYA Studio](https://studio.dya.cormoran.works/)、トラックパッドの詳細調整は [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) からビルド不要で変更・保存できます（接続手順や `Studio Unlock` の使い方は後述の「カスタマイズ・設定の変更」を参照）。
   
 
 <img width="732" height="1848" alt="my_keymap" src="https://github.com/user-attachments/assets/1974d10a-f3eb-41ab-810a-c80663e8854d" />
@@ -130,7 +129,7 @@ LaLaPadGen2 のデフォルトキーマップでは、左手小指（`Z` の位�
 
 ### トラックパッドのチューニング
 - **IQS9151 Trackpad Studio からの調整（推奨・ビルド不要）**:
-  - [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/)（DYA Studio の `Subsystems` タブからも起動可能）へ USB または BLE で接続すると、以下の全項目を **「全ノード連動 (All)」**（左右同時）または **「Central」（右手）/ 「Peripheral 1」（左手）個別** にリアルタイム調整できます。
+  - [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/)（DYA Studio の `Subsystems` タブからも起動可能）へ接続すると、以下の全項目を **「全ノード連動 (All)」**（左右同時）または **「Central」（右手）/ 「Peripheral 1」（左手）個別** にリアルタイム調整できます。接続手順は後述の「カスタマイズ・設定の変更」を参照してください。
     - **ポインター・回転**: カーソル感度、スクロール速度、任意角度の回転（`-180°〜180°`）、軸反転（ナチュラルスクロール等）
     - **慣性**: カーソル慣性・スクロール慣性の ON/OFF、減衰率（滑りの長さ）、詳細ゲート設定
     - **ジェスチャー**: 1〜3本指タップ、TapDrag 猶予時間・TapDrag ロック、2本指スクロール X/Y 軸スナップ（角度しきい値指定可）、スクロール／ピンチ感度、3本指スワイプ発動距離
@@ -138,8 +137,8 @@ LaLaPadGen2 のデフォルトキーマップでは、左手小指（`Z` の位�
 - 設定項目の一覧は [LaLaPadGen2で設定可能なコンフィグ一覧](./ConfigList.md) を参照してください。
 - 基板依存の IC 初期値まで変更したい場合は、[LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) のページ右上にある `Use this template` → `Create a new repository` から自分用のリポジトリを作成し、`.conf` を編集・ビルドします。
 
-## キーマップの変更
-LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー、5Wayスイッチ、トラックパッドジェスチャー出力などの動作をユーザーが自由に編集できます。
+## カスタマイズ・設定の変更
+LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー、5Wayスイッチ、トラックパッドジェスチャー出力や動作設定をユーザーが自由に編集できます。
 指定可能なキーコードや細かい振る舞い等の具体的な内容は、以下よりご確認いただけます。
 
 - [キーコード一覧](https://zmk.dev/docs/keymaps/list-of-keycodes)
@@ -151,36 +150,45 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 > - ChatGPTを初めとするLLMにやりたいことを質問すると、的確な回答が得られると思います。
 
 ### [DYA Studio](https://studio.dya.cormoran.works/) ＆ [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/) を使用（推奨・ビルド不要）
-- **キーマップ・各種拡張設定・診断**: [DYA Studio](https://studio.dya.cormoran.works/) でキー配置やレイヤー、スリープ時間に加え、ランタイムマクロ／コンボ／タップダンス、BLE 接続管理、OS 自動検出・デフォルトレイヤー自動切替、デバイス情報・キースキャン診断・バッテリー履歴・タイピングヒートマップを利用できます。
-- **トラックパッド詳細設定**: [IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/)（DYA Studio の `Subsystems` タブからもリンク起動可能）で感度・回転・慣性・ジェスチャーを左右別または左右連動で調整・保存できます。
-- **USB 接続**: 右手側（セントラル）を PC に USB 接続し、「USB で接続」を選択します（※Android 版 Chrome は Web Serial 非対応のため USB 接続不可）。
-- **BLE（無線）接続**:
+ファームウェアの再ビルドや GitHub アカウント不要で、PC の **Google Chrome** から設定の編集・保存ができます。
+
+- **[DYA Studio](https://studio.dya.cormoran.works/)**: キー配置・レイヤー、スリープ時間、ランタイムマクロ／コンボ／タップダンス、BLE 接続管理、OS 自動検出によるデフォルトレイヤー自動切替、デバイス情報・キースキャン診断・バッテリー履歴などを利用できます。
+- **[IQS9151 Trackpad Studio](https://shininet.github.io/zmk-driver-iqs9151/)**: トラックパッドの感度・回転・慣性・ジェスチャーを左右別または左右連動で調整・保存できます（DYA Studio の `Subsystems` タブからもリンク起動可能）。
+
+> [!NOTE]
+> - **対応ブラウザについて**: PC では **Google Chrome** の利用を前提としています（Microsoft Edge でも利用可能。Firefox・Safari・Brave は非対応または非推奨です）。iOS から無線接続する場合は **Bluefy** アプリをご利用ください。
+> - 公式の [ZMK Studio](https://zmk.studio/) でも基本的なキーマップ編集は可能ですが、拡張機能やトラックパッド調整まで完結できる **DYA Studio** の利用を推奨します。
+
+#### 接続方法（DYA Studio / IQS9151 Trackpad Studio 共通）
+
+- **USB 接続（最も簡単・確実）**
+  1. 右手側（セントラル）を PC に USB 接続し、Chrome で DYA Studio（または Trackpad Studio）を開きます。
+  2. 画面の **USB 接続** を選び、デバイスを選択します。
+  3. ロック解除を求められたら、キーボードの **`Studio Unlock` キー（`MO(1)+MO(2)+N`）を 1 回押して離します**。
+  - ※Android 版 Chrome は Web Serial 非対応のため USB 接続不可です（下の BLE 接続をご利用ください）。
+
+- **BLE（無線）接続**
   1. あらかじめ PC / 端末の OS 側 Bluetooth 設定で右手側（セントラル）とペアリングしておきます。
-  2. 右手側の **USB ケーブルは抜いた状態** にし、Web Bluetooth 対応ブラウザ（**Google Chrome / Microsoft Edge 推奨**。※Firefox・Safari は非対応、Brave は非推奨、iOS は Bluefy アプリが必要）で DYA Studio を開きます。
-  3. ブラウザ側で接続ボタンを押す前に、キーボードのシステムレイヤーにある **`Studio Unlock` キー（`MO(1)+MO(2)` を押しながら右手側 `N` の位置）を 1 回押して離します**（長押し・トグル不要。Windows / macOS 等で PC と BLE 接続中のキーボードをブラウザから検出するために必要です）。
-  4. 画面の Bluetooth 接続アイコンを押し、デバイス選択ポップアップから `LalapadGen2` を選んで接続します（約 10 分間無操作または切断で自動的に再ロックされ、不要な BLE 広告も停止します）。
-- ファームウェアの再ビルドや GitHub アカウントは不要です。
+  2. 右手側の **USB ケーブルを抜いた状態** で、Chrome で DYA Studio（または Trackpad Studio）を開きます。
+  3. 画面の **Bluetooth 接続** を押す前に、キーボードの **`Studio Unlock` キー（`MO(1)+MO(2)+N`）を 1 回押して離します**（長押し不要。約 10 分間無操作または切断で自動的に再ロックされます）。
+  4. デバイス選択ポップアップから `LalapadGen2` を選んで接続します。
 
-#### BLE 接続できない・デバイスが表示されない・再接続できない場合の対処法
-1. **ブラウザの Web Bluetooth 設定を確認する**（接続ボタンを押してもデバイス選択ポップアップが出ない／コンソールに `Web Bluetooth API globally disabled` と出る場合）
-   - **Google Chrome**: アドレスバーに `chrome://settings/content/bluetoothDevices` を入力して開き、**「サイトから Bluetooth デバイスへの接続リクエストを許可する」** を ON にしてブラウザを再起動します。
-   - **Microsoft Edge**: アドレスバーに `edge://settings/content/bluetoothDevices` を入力して開き、**「サイトが Bluetooth デバイスへの接続を要求できるようにする」** を ON にしてブラウザを再起動します。
-   - **Brave（非推奨）**: プライバシー保護のため Web Bluetooth がデフォルト無効（実験的フラグ扱い）であり、フラグを有効化しても DYA Studio への BLE 接続が完了しない事象を確認しています。BLE 接続には **Google Chrome** または **Microsoft Edge** をご利用ください。
-2. **スキャン画面に `LalapadGen2` が表示されない場合**
-   - キーボードの **`Studio Unlock` キー（`MO(1)+MO(2)+N`）を 1 回押して離し**、ブラウザ側で **再スキャン** してください（すでに PC と BLE 接続済みの場合、ロック状態では省電力のため BLE 広告が停止しています）。
-   - それでも検出されない場合は、右手側（セントラル）をリセット（または電源入れ直し）してから再スキャンしてください。
-   - DYA Studio や IQS9151 Trackpad Studio の他タブが開いている場合はすべて閉じてください（Studio RPC は同時に 1 接続のみ対応）。
-3. **BLE で一度切断したあと、再接続すると「接続中」のまま画面が固まる場合**
-   - Windows 版ブラウザの Web Bluetooth と DYA Studio 側の既知挙動により、同一タブで BLE の切断→再接続を繰り返すと接続中のまま停止することがあります。
-   - **ブラウザのタブをリロード（`F5`）してから**、改めて `Studio Unlock`（`MO(1)+MO(2)+N`）→ Bluetooth 接続を行ってください。DYA Studio と IQS9151 Trackpad Studio を頻繁に行き来して調整する場合は、USB 接続の利用をおすすめします。
-4. **選択後に `Connection timed out: the device did not respond.` になる場合**
-   - 右手側に USB ケーブルが接続されている場合は抜いてお試しください。
-   - OS の Bluetooth 設定から `LalapadGen2` を一度削除し、キーボード側で `&bt BT_CLR`（`MO(1)+MO(2)+I`）を実行してから新規にペアリングし直してください。
+<details>
+<summary>BLE 接続できない・再接続できない場合の対処法（トラブルシューティング）</summary>
 
-### [ZMK Studio](https://zmk.studio/)を使用
-- 公式 ZMK Studio でも基本的なキーマップ編集が可能です（USB 経由 / ネイティブアプリ版は無線対応）。
-- トラックパッドの詳細設定まで Web で完結させたい場合は上記の **DYA Studio** を推奨します。
+- **接続ボタンを押してもデバイス選択ポップアップが出ない**
+  - Chrome のアドレスバーに `chrome://settings/content/bluetoothDevices` を入力して開き、**「サイトから Bluetooth デバイスへの接続リクエストを許可する」** を ON にして Chrome を再起動してください。
+- **スキャン画面に `LalapadGen2` が表示されない**
+  - キーボードの **`Studio Unlock` キー（`MO(1)+MO(2)+N`）を 1 回押して離し**、ブラウザ側で再スキャンしてください（ロック状態では省電力のため BLE 広告が停止しています）。
+  - 改善しない場合は、右手側（セントラル）をリセット（または電源入れ直し）してから再スキャンしてください。
+  - DYA Studio や IQS9151 Trackpad Studio の他タブが開いている場合はすべて閉じてください（同時接続は 1 つまで）。
+- **一度切断したあと、再接続すると「接続中」のまま固まる**
+  - **タブをリロード（`F5`）してから**、改めて `Studio Unlock`（`MO(1)+MO(2)+N`）→ Bluetooth 接続を行ってください。DYA Studio と Trackpad Studio を頻繁に行き来して調整する場合は、USB 接続をおすすめします。
+- **選択後に `Connection timed out` になる**
+  - 右手側に USB ケーブルが挿さっている場合は抜いてお試しください。
+  - OS の Bluetooth 設定から `LalapadGen2` を一度削除し、キーボード側で `&bt BT_CLR`（`MO(1)+MO(2)+K`）を実行してからペアリングし直してください。
 
+</details>
 
 ### [KeymapEditor](https://nickcoutsos.github.io/keymap-editor/)を使用
 - Webブラウザ上でキーマップファイルを編集し、GitHub Actions でビルドする方法です。
@@ -194,11 +202,14 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 - [LalapadGen2のファームウェア](https://github.com/ShiniNet/zmk-config-LalaPadGen2) のページ右上にある `Use this template` → `Create a new repository` から、自分用のリポジトリを作成する必要があります（Fork ではなくテンプレートからの新規作成を推奨します。Private リポジトリとしても作成可能です）。
     
     - [LaLaPadGen2で設定可能なコンフィグ一覧](./ConfigList.md)
+
+> [!NOTE]
+> - **DYA Studio との併用時の注意**: 一度 DYA Studio でキーマップを保存すると、本体フラッシュ側の設定が優先されるため、後から KeymapEditor や Git ビルドの `.uf2` を書き込んでも `.keymap` の変更が反映されません。新しい `.uf2` 側のキーマップを反映したい場合は、DYA Studio 上で **「Restore Stock Settings（初期状態に戻す）」** を実行するか、`settings_reset.uf2` を書き込んでください（通常は DYA Studio か KeymapEditor / Git ビルドのどちらか一方での運用をおすすめします）。
  
  <br/>
 
 > [!WARNING]
 > - iPhoneやiPadなどiOS端末による、ファームウェアのキーボードへの直接書き込みには対応していません。PCかAndroid端末を使用する必要があります。
-> - ZMK Studioを使用するなどファームウェアの書き換えを伴わなければ、iOSのみでキーマップの変更が可能です。
+> - DYA Studio（iOS では Bluefy アプリ経由）などファームウェアの書き換えを伴わない方法であれば、iOS のみでキーマップや設定の変更が可能です。
 
 <br/><br/>
