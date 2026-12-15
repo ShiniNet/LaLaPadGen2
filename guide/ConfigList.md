@@ -10,7 +10,7 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 
 トラックパッドに関するすべての調整は、専用 Web UI（`https://shininet.github.io/zmk-driver-iqs9151/`、または DYA Studio の `Subsystems` タブからリンク起動）で行います。
 
-- **左右連動 / 個別設定**: 上部の切替ボタンから **「全ノード連動 (All)」**（左右へ同時反映）、**「Central」**（右手側）、**「Peripheral 1」**（左手側）を選択できます。
+- **左右連動 / 個別設定**: 上部の切替ボタンから **「全ノード連動 (All)」**（左右へ同時反映）、**「Central」**（標準：右手側）、**「Peripheral 1」**（標準：左手側）を選択できます（※左手セントラル構成では `Central` が左手、`Peripheral 1` が右手になります）。
 - **保存フロー**: スライダーやトグルを動かすと即座に **RAM（一時反映）** されて実機で試せます。確定したら **`Flash へ保存 (Save)`**、取り消す場合は **`変更を破棄 (Discard)`**、初期値へ戻す場合は **`初期化 (Reset)`** を押します。
 - ※ DYA Studio の `Settings` → `Advanced Settings` → `shininet__iqs9151` からも同じ 52 項目を直接編集可能です。
 
@@ -49,7 +49,7 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 
 | 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
 | --- | --- | --- | --- |
-| `1f_tap_enable` | ON / OFF | `ON` | 1本指タップ（MB1: 左クリック等） |
+| `1f_tap_enable` | ON / OFF | `ON` | 1本指タップ（既定：左クリック） |
 | `1f_tap_drag_enable` | ON / OFF | `ON` | 1本指 TapDrag（タップ＆ドラッグ保持） |
 | `1f_tap_max_ms` | `1..1000` (ms) | `250` | 1本指タップ判定の最大時間 |
 | `1f_tap_move` | `1..1000` | `50` | 1本指タップ中の許容ブレ量 |
@@ -62,12 +62,12 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 
 | 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
 | --- | --- | --- | --- |
-| `2f_tap_enable` | ON / OFF | `ON` | 2本指タップ（MB2: 右クリック等） |
+| `2f_tap_enable` | ON / OFF | `ON` | 2本指タップ（既定：右クリック） |
 | `2f_tap_drag_enable` | ON / OFF | `ON` | 2本指 TapDrag |
 | `2f_tap_max_ms` | `1..1000` (ms) | `250` | 2本指タップ判定の最大時間 |
 | `2f_tap_move` | `1..1000` | `50` | 2本指タップ中の許容ブレ量（重心・距離） |
 | `2f_tap_drag_gap_ms` | `1..1000` (ms) | `200` | 2本指 TapDrag の 2 回目タッチ受付猶予 |
-| `2f_drag_lock_enable` | ON / OFF | `OFF` | 2本指 TapDrag ロック（長押しで MB2 ドラッグ保持、1〜3Fタップで解除） |
+| `2f_drag_lock_enable` | ON / OFF | `OFF` | 2本指 TapDrag ロック（長押しで 2F ドラッグ保持、1〜3Fタップで解除） |
 | `2f_drag_lock_ms` | `100..3000` (ms) | `1000` | 2F ドラッグロックが発動する 2 回目タッチ通算継続時間（`2→1` 含む） |
 | `2f_drag_lock_timeout_ms` | `0..30000` (ms) | `0` | 2F ロック中の無操作自動解除タイムアウト（**`0` で無効**） |
 | `2f_scroll_v_enable` | ON / OFF | `ON` | 2本指 縦スクロール |
@@ -75,7 +75,7 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 | `2f_scroll_start_move` | `1..2000` | `50` | 2本指スクロール開始しきい値 |
 | `2f_scroll_snap_enable` | ON / OFF | `OFF` | 2本指スクロール X/Y 軸スナップ（開始時軸ロック） |
 | `2f_scroll_snap_angle` | `1..45` (°) | `20` | 軸スナップ角度しきい値（`45` で斜め完全禁止・強制 XY スナップ） |
-| `2f_pinch_enable` | ON / OFF | `ON` | 2本指ピンチ（ZMOD + ホイール） |
+| `2f_pinch_enable` | ON / OFF | `ON` | 2本指ピンチ（ピンチ修飾キー＋ホイール） |
 | `2f_pinch_start_dist` | `1..2000` | `100` | 2本指ピンチ開始しきい値 |
 | `2f_pinch_wheel_gain` | `1..100` (`x0.1`) | `40` | 2本指ピンチのホイール出力倍率（`10` = 1.0x） |
 
@@ -83,21 +83,21 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 
 | 設定キー名 | 型 / 範囲 | 既定値 | 概要 |
 | --- | --- | --- | --- |
-| `3f_tap_enable` | ON / OFF | `ON` | 3本指タップ（MB3: 中クリック等） |
+| `3f_tap_enable` | ON / OFF | `ON` | 3本指タップ（既定：中クリック） |
 | `3f_tap_drag_enable` | ON / OFF | `ON` | 3本指 TapDrag |
 | `3f_tap_max_ms` | `1..1000` (ms) | `200` | 3本指タップ判定の最大時間 |
 | `3f_tap_move` | `1..1000` | `35` | 3本指タップ中の許容ブレ量 |
 | `3f_tap_drag_gap_ms` | `1..1000` (ms) | `200` | 3本指 TapDrag の 2 回目タッチ受付猶予 |
-| `3f_drag_lock_enable` | ON / OFF | `OFF` | 3本指 TapDrag ロック（長押しで MB3 ドラッグ保持、1〜3Fタップで解除） |
+| `3f_drag_lock_enable` | ON / OFF | `OFF` | 3本指 TapDrag ロック（長押しで 3F ドラッグ保持、1〜3Fタップで解除） |
 | `3f_drag_lock_ms` | `100..3000` (ms) | `1000` | 3F ドラッグロックが発動する 2 回目タッチ通算継続時間（`3→2/1` 含む） |
 | `3f_drag_lock_timeout_ms` | `0..30000` (ms) | `0` | 3F ロック中の無操作自動解除タイムアウト（**`0` で無効**） |
-| `3f_swipe_threshold` | `0..1000` | `200` | 3本指スワイプ（MB4〜7）発動距離（**`0` で無効化**） |
+| `3f_swipe_threshold` | `0..1000` | `200` | 3本指スワイプ（上下左右）発動距離（**`0` で無効化**） |
 
 ---
 
 ### 1-2. DYA Studio（キーマップ・スリープ設定）
 
-- **Keymap タブ**: 全キー・5Way スイッチ・トラックパッド仮想キー（MB1〜7 + ZMOD）の編集（プレビューに左右トラックパッドも表示）
+- **Keymap タブ**: 全キー・5Way スイッチ・トラックパッド操作割り当てキー（`Touch Pad` 下段 8 マス）の編集（プレビューに左右トラックパッドも表示）
 - **Settings タブ → Power Management**: アイドル／ディープスリープ時間の変更（既定: 5 分 / 60 分）
 
 ---
