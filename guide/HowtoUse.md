@@ -270,11 +270,15 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
   - キーボードの **`Studio Unlock` キー（`MO 1 + MO 2 + N`）を 1 回押して離し**、ブラウザ側で再スキャンしてください（ロック状態では省電力のため BLE 広告が停止しています）。
   - 改善しない場合は、セントラル側（標準構成では右手側）をリセット（または電源入れ直し）してから再スキャンしてください。
   - DYA Studio や IQS9151 Trackpad Studio の他タブが開いている場合はすべて閉じてください（同時接続は 1 つまで）。
-- **一度切断したあと、再接続すると「接続中」のまま固まる**
-  - **タブをリロード（`F5`）してから**、改めて `Studio Unlock`（`MO 1 + MO 2 + N`）→ Bluetooth 接続を行ってください。DYA Studio と Trackpad Studio を頻繁に行き来して調整する場合は、USB 接続をおすすめします。
-- **選択後に `Connection timed out` になる**
+- **一度切断したあと、BLE で再接続すると「接続中」のまま固まる／タイムアウトする**
+  - **Trackpad Studio**: BLE 切断時にブラウザの接続状態をリセットするため自動的にページが再読込され、そのまま再接続できます。もし DYA Studio などの他タブが開いたままになっていてタイムアウト（`getPrimaryService` 等）になった場合は、他タブを閉じたうえで画面の **「ページを再読込して BLE をリセット」**（または `F5`）を押してから再接続してください。
+  - **DYA Studio**: Windows + Chrome の Web Bluetooth の挙動により、切断直後の再接続で読み込み中のまま止まることがあります。**タブをリロード（`F5`）してから**、改めて `Studio Unlock`（`MO 1 + MO 2 + N`）→ Bluetooth 接続を行ってください。
+  - DYA Studio と Trackpad Studio を頻繁に行き来して調整する場合は、USB 接続をおすすめします。
+- **選択後にタイムアウトエラー（`Connection timed out` 等）になる**
   - セントラル側に USB ケーブルが挿さっている場合は抜いてお試しください。
-  - OS の Bluetooth 設定から `LalapadGen2` を一度削除し、キーボード側で `&bt BT_CLR`（`MO 1 + MO 2 + K`）を実行してからペアリングし直してください。
+  - DYA Studio や Trackpad Studio の他タブが開いている場合はすべて閉じてください（同時接続は 1 つまで）。
+  - Trackpad Studio で接続が長引いた場合は **「キャンセル」** で中断し、`Studio Unlock`（`MO 1 + MO 2 + N`）を押し直してから再試行してください。
+  - 改善しない場合は、OS の Bluetooth 設定から `LalapadGen2` を一度削除し、キーボード側で `&bt BT_CLR`（`MO 1 + MO 2 + K`）を実行してからペアリングし直してください。
 
 </details>
 
