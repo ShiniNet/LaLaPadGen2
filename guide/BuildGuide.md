@@ -242,7 +242,8 @@
 ## ファームウェア書き込みと初期動作確認（USB）
 
 ### 事前準備
-- [ファームウェアリポジトリのリリースページ](https://github.com/ShiniNet/zmk-config-LalaPadGen2/releases/)を開き、添付ファイルの"firmware_vX.X.X.zip"を取得します。（右手用・左手用・リセットファーム全部入り）
+- [ファームウェアリポジトリのリリースページ](https://github.com/ShiniNet/zmk-config-LalaPadGen2/releases/)を開き、添付ファイルの **`firmware_vX.X.X_右手親機（デフォルト）.zip`**（実ファイル名：`firmware_vX.X.X_right_central.zip`）を取得します。（右手用・左手用・リセットファームの 3 ファイル入り）
+  - ※左手を親機（セントラル）にしたい場合のみ、代わりに **`firmware_vX.X.X_左手親機（オプション）.zip`**（実ファイル名：`firmware_vX.X.X_left_central.zip`）を取得してください（両方ダウンロードする必要はありません）。
 
 <img width="1262" height="747" alt="image" src="https://github.com/user-attachments/assets/3d53d3da-1d57-42c7-aafd-645eeca2aee9" />
 <img width="701" height="320" alt="2026-02-23_20h06_15" src="https://github.com/user-attachments/assets/d466f08f-e738-4655-8130-0ad1c8a48268" /><BR/>
@@ -256,10 +257,9 @@
 
 ![IMG_20260212_192502](https://github.com/user-attachments/assets/9fa0479c-29bd-48cc-ae65-c62b75fd0497)<BR/>
 
-- マウントされたドライブがフォルダとして自動的に開くので `.uf2` をコピーします。
-- ZIP 展開後、用途に合わせて **`right_central/`（標準・右手セントラル）** または **`left_central/`（左手セントラル）** のどちらか一方のフォルダのみを使用してください。
-  - **標準（`right_central/` フォルダ）**: 右手側に `lalapadgen2_right_central*.uf2`、左手側に `lalapadgen2_left_peripheral*.uf2` をコピーします。
-  - **左手セントラル（`left_central/` フォルダ）**: 左手側に `lalapadgen2_left_central*.uf2`、右手側に `lalapadgen2_right_peripheral*.uf2` をコピーします。
+- マウントされたドライブがフォルダとして自動的に開くので、ダウンロードした ZIP を展開して中にある左右それぞれの `.uf2` をコピーします。
+  - **右手親機（デフォルト）**: 右手側に `lalapadgen2_right_central.uf2`、左手側に `lalapadgen2_left_peripheral.uf2` をコピーします。
+  - **左手親機（オプション）**: 左手側に `lalapadgen2_left_central.uf2`、右手側に `lalapadgen2_right_peripheral.uf2` をコピーします。
 
 <img width="877" height="562" alt="2026-02-23_20h11_11" src="https://github.com/user-attachments/assets/caa0adad-ba58-4ed5-ad7c-54b335c29ae3" /><BR/>
 
