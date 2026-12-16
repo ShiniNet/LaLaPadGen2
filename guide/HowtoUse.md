@@ -242,21 +242,33 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 | <img width="480" alt="DYA Studio の LaLaPadGen2 キーマップ編集画面" src="./images/dya-studio.jpg" /> | <img width="480" alt="IQS9151 Trackpad Studio のポインター・回転設定画面" src="./images/trackpad-studio.png" /> |
 | <sub>キー配列・レイヤー・マクロ／コンボ・各種本体設定を Web UI から編集（画像クリックで拡大）</sub> | <sub>感度・回転・慣性・ジェスチャーを左右別／連動でリアルタイム調整（画像クリックで拡大）</sub> |
 
+#### 対応 OS・ブラウザ一覧（DYA Studio / IQS9151 Trackpad Studio 共通）
+
+Web Serial（USB）および Web Bluetooth（BLE）を使用するため、OS ごとに利用可能なブラウザと接続方式が異なります。
+
+| OS | ブラウザ | USB（Web Serial） | BLE（Web Bluetooth） | 備考 |
+| --- | --- | :---: | :---: | --- |
+| **Windows** | **Google Chrome / Microsoft Edge** | ○（推奨） | ○ | PC 利用時の標準環境（Google Chrome 推奨） |
+| **macOS** | **Google Chrome / Microsoft Edge** | ○（推奨） | ○ | BLE 利用時は「システム設定 → プライバシーとセキュリティ → Bluetooth」でブラウザの許可が必要 |
+| **Linux** | **Google Chrome / Chromium** | ○ | ○ | 環境によりシリアルポート権限（`dialout` 等）や BlueZ の設定が必要 |
+| **Android** | **Google Chrome** | × | ○ | Android 版 Chrome は Web Serial 非対応のため BLE 接続のみ |
+| **iOS / iPadOS** | **Bluefy**（Web BLE 専用アプリ） | × | ○ | 標準 Safari 非対応のため App Store の Bluefy アプリから BLE 接続 |
+| **各 OS 共通** | **Safari / Firefox** | × | × | Web Serial / Web Bluetooth 非対応（デモモード閲覧のみ） |
+| **各 OS 共通** | **Brave** 等（その他 Chromium 系） | △ | △ | プライバシー保護機能により BLE が既定で無効になる場合があり非推奨 |
+
 > [!NOTE]
-> - **対応ブラウザについて**: PC では **Google Chrome** の利用を前提としています（Microsoft Edge でも利用可能。Firefox・Safari・Brave は非対応または非推奨です）。iOS から無線接続する場合は **Bluefy** アプリをご利用ください。
-> - 公式の [ZMK Studio](https://zmk.studio/) でも基本的なキーマップ編集は可能ですが、拡張機能やトラックパッド調整まで完結できる **DYA Studio** の利用を推奨します。
+> 公式の [ZMK Studio](https://zmk.studio/) でも基本的なキーマップ編集は可能ですが、拡張機能やトラックパッド調整まで完結できる **DYA Studio** の利用を推奨します。
 
 #### 接続方法（DYA Studio / IQS9151 Trackpad Studio 共通）
 
 - **USB 接続（最も簡単・確実）**
-  1. セントラル側（標準構成では右手側）を PC に USB 接続し、Chrome で DYA Studio（または Trackpad Studio）を開きます。
+  1. セントラル側（標準構成では右手側）を PC に USB 接続し、対応ブラウザ（Chrome / Edge）で DYA Studio（または Trackpad Studio）を開きます。
   2. 画面の **USB 接続** を選び、デバイスを選択します。
   3. ロック解除を求められたら、キーボードの **`Studio Unlock` キー（`MO 1 + MO 2 + N`）を 1 回押して離します**。
-  - ※Android 版 Chrome は Web Serial 非対応のため USB 接続不可です（下の BLE 接続をご利用ください）。
 
 - **BLE（無線）接続**
   1. あらかじめ PC / 端末の OS 側 Bluetooth 設定でセントラル側（標準構成では右手側）とペアリングしておきます。
-  2. セントラル側の **USB ケーブルを抜いた状態** で、Chrome で DYA Studio（または Trackpad Studio）を開きます。
+  2. セントラル側の **USB ケーブルを抜いた状態** で、対応ブラウザ（Chrome / Edge / Bluefy）で DYA Studio（または Trackpad Studio）を開きます。
   3. 画面の **Bluetooth 接続** を押す前に、キーボードの **`Studio Unlock` キー（`MO 1 + MO 2 + N`）を 1 回押して離します**（長押し不要。約 10 分間無操作または切断で自動的に再ロックされます）。
   4. デバイス選択ポップアップから `LalapadGen2` を選んで接続します。
 
@@ -265,6 +277,7 @@ LaLaPadGen2はZMKファームウェアを搭載しており、すべてのキー
 
 - **接続ボタンを押してもデバイス選択ポップアップが出ない**
   - Chrome のアドレスバーに `chrome://settings/content/bluetoothDevices` を入力して開き、**「サイトから Bluetooth デバイスへの接続リクエストを許可する」** を ON にして Chrome を再起動してください。
+  - **macOS の場合**: 「システム設定」→「プライバシーとセキュリティ」→「Bluetooth」で Google Chrome（または Edge）へのアクセスが許可されているか確認してください。
 - **スキャン画面に `LalapadGen2` が表示されない**
   - キーボードの **`Studio Unlock` キー（`MO 1 + MO 2 + N`）を 1 回押して離し**、ブラウザ側で再スキャンしてください（ロック状態では省電力のため BLE 広告が停止しています）。
   - 改善しない場合は、セントラル側（標準構成では右手側）をリセット（または電源入れ直し）してから再スキャンしてください。
