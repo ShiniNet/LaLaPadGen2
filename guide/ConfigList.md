@@ -128,9 +128,13 @@ LaLaPadGen2 は **DYA Studio**（キーマップ・スリープ設定）およ�
 | Kconfig名 | 既定値 | 入力値 | 概要 |
 | --- | --- | --- | --- |
 | `CONFIG_INPUT_IQS9151` | `y` | `y / n` | IQS9151 ドライバ有効化 |
+| `CONFIG_INPUT_IQS9151_REPORT_TOUCH` | `n` | `y / n` | 最初の指の接触で `INPUT_BTN_TOUCH` 押下、最後の指の離脱で解放を出力（Input Processor 連携向け・通常は無効） |
 | `CONFIG_INPUT_IQS9151_CUSTOM_SETTINGS` | `y`（LaLaPadGen2） | `y / n` | `shininet__iqs9151`（57 項目）の Web 設定公開と NVS 永続化 |
 | `CONFIG_INPUT_IQS9151_LOG_LEVEL` | `INPUT_LOG_LEVEL` / `0` | `0..4` | ドライバログレベル |
 | `CONFIG_INPUT_IQS9151_INIT_PRIORITY` | `80` | `整数` | ドライバ初期化優先度 |
+
+> [!CAUTION]
+> ZMK v0.4 標準の Input Listener は `INPUT_BTN_TOUCH` をマウス左クリックとして扱うため、`CONFIG_INPUT_IQS9151_REPORT_TOUCH=y` をそのまま有効化するとトラックパッドに触れている間ずっと左クリックが押された状態になります。タッチ中レイヤー切替や慣性停止などの用途で使う場合は、Input Processor で `INPUT_BTN_TOUCH` を消費または別コードへ変換してご利用ください。
 
 ### 2-2. IC レジスタ・ハードウェア固定値
 
